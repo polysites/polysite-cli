@@ -240,6 +240,8 @@ What has been checked, and what has not.
     nothing is installed.
   Also run by hand on Windows (Docker Desktop): the same flows plus the automatic rollback of an `upgrade` whose new cms never
   became healthy (exit 5, the previous release serving again).
+- **Checked again on 2026-12-28 (CLI 0.1.4):** `init` and `up` with no version given, which installs `v0.1.0-beta.6`, and `e2e-real.sh`
+  (29 checks) from `v0.1.0-beta.5` to `v0.1.0-beta.6`. The other three scripts were not run again.
 - **Bugs those runs found, fixed in 0.1.2, each with a regression test:** `restore` could not find its own service
   (profile-gated services are not listed by `config --services`); every database query from `plugin list` and `plugin purge`
   failed (an unquoted `|` in the `psql` command was read as a shell pipe); `user` and `site` failed (Next's `.next/` folder is
@@ -247,8 +249,7 @@ What has been checked, and what has not.
   and the generated Caddyfile lacked the core's security headers and request-size limits.
 - **Not checked:** a **Let's Encrypt** certificate (needs a public domain; Caddy's own CA was used), DNS and `doctor --online`;
   macOS; an external database (`--database external`); off-site backups to a real cloud store (a local S3-compatible store was
-  used); and the `--build` path. The unfixed core issue that Live Preview is blocked on a real domain (the web image bakes in the
-  admin's address; `Polysite/docs/ARCHITECTURE.md`, Known Issue #71) applies to installs made by the CLI too.
+  used); and the `--build` path.
 ## Licence
 
 The Polysite Source-Available License, the same as the rest of Polysite: see [LICENSE.md](LICENSE.md). It is not an open-source

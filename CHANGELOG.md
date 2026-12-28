@@ -3,6 +3,17 @@
 All notable changes to the Polysite CLI. The format follows [Keep a Changelog](https://keepachangelog.com/) and the
 project uses [semantic versioning](https://semver.org/).
 
+## [0.1.4] - 2026-12-28
+
+### Fixed
+
+- `polysite init` without `--core-version` chose Polysite 0.1.0, which was never published, so `polysite up` could not pull the
+  images. It now installs 0.1.0-beta.6, and a new version of this tool can no longer be published with a default that does not exist.
+
+### Changed
+
+- README: the note that Live Preview is blocked on a real domain is gone; the core fixed that (the admin address is read at start-up).
+
 ## [0.1.3] - 2026-10-16
 
 Documentation only; the code is the same as 0.1.2.

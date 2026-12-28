@@ -21,4 +21,8 @@ jobs:
       - run: npm test
       - name: Tag matches package.json
         run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - name: The release that init installs is published
+        run: |
+          v=$(sed -n 's/^export const DEFAULT_CORE_VERSION = "\(.*\)";$/\1/p' src/lib/constants.js)
+          for i in cms web backup; do docker manifest inspect "ghcr.io/polysites/polysite-$i:v$v" > /dev/null; done
       - run: npm stage publish --provenance --access public

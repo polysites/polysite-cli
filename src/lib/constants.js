@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 
 export const CLI_VERSION = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")).version;
 
-/** The core release `polysite init` installs when --core-version is not given. */
-export const DEFAULT_CORE_VERSION = "0.1.0";
+/** The core release `polysite init` installs when --core-version is not given. It must be published: publish.yml checks. */
+export const DEFAULT_CORE_VERSION = "0.1.0-beta.6";
 export const DEFAULT_REGISTRY = "ghcr.io/polysites";
 
 /** Exit codes scripts can rely on (documented in the README). */

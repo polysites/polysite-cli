@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
+import { DEFAULT_CORE_VERSION } from "../src/lib/constants.js";
 import { EnvFile } from "../src/lib/envfile.js";
 import { createFakeDocker, healthyStack } from "./helpers/fakeDocker.js";
 import { makeInstall, readAudit, runCli } from "./helpers/cli.js";
@@ -21,7 +22,7 @@ test("init writes a production install with generated secrets and prints none of
   assert.equal(env.get("SITE_DOMAIN"), "example.org");
   assert.equal(env.get("CMS_DOMAIN"), "admin.example.org");
   assert.equal(env.get("SITE_SCHEME"), "https");
-  assert.match(env.get("POLYSITE_VERSION"), /^\d+\.\d+\.\d+$/);
+  assert.equal(env.get("POLYSITE_VERSION"), DEFAULT_CORE_VERSION);
   for (const k of ["PAYLOAD_SECRET", "NUXT_REVALIDATE_SECRET", "POSTGRES_PASSWORD", "POLYSITE_SETUP_TOKEN", "BACKUP_ENCRYPTION_PASSPHRASE"]) {
     assert.ok(env.get(k).length >= 24, `${k} should be long`);
     assert.ok(!r.stdout.includes(env.get(k)) && !r.stderr.includes(env.get(k)), `${k} leaked to the terminal`);
